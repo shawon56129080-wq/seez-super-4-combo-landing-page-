@@ -1,7 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { chmod, mkdir, open, readFile, rename, stat, unlink } from "node:fs/promises";
 import path from "node:path";
-import { defaultSiteSettings, type SiteSettings } from "@/lib/site-settings";
+import {
+  defaultSiteSettings,
+  PRODUCT_ITEM_COUNT,
+  type SiteSettings,
+} from "@/lib/site-settings";
 
 export type OrderRecord = {
   orderNumber: string;
@@ -59,16 +63,45 @@ async function readStore(): Promise<Store> {
     ) {
       throw new Error("Local store file has an invalid format");
     }
+    const storedSettings = parsed.settings as Partial<SiteSettings>;
+    const storedProductItems = storedSettings.productItems;
+    const hasLegacyFiveItemCatalog =
+      Array.isArray(storedProductItems) && storedProductItems.length === PRODUCT_ITEM_COUNT + 1;
+    const productItems =
+      Array.isArray(storedProductItems) &&
+      (storedProductItems.length === PRODUCT_ITEM_COUNT ||
+        hasLegacyFiveItemCatalog)
+        ? storedProductItems.slice(0, PRODUCT_ITEM_COUNT)
+        : defaultSiteSettings.productItems;
+    const storedProductName =
+      hasLegacyFiveItemCatalog && storedSettings.productName === "SEEZ Super 5 Combo"
+        ? defaultSiteSettings.productName
+        : storedSettings.productName;
+    const storedHeadline =
+      hasLegacyFiveItemCatalog && storedSettings.headline === "৫টি ভিন্ন প্রিমিয়াম পারফিউম"
+        ? defaultSiteSettings.headline
+        : storedSettings.headline;
+    const storedButtonLabel =
+      hasLegacyFiveItemCatalog && storedSettings.buttonLabel === "আজই অর্ডার করুন"
+        ? defaultSiteSettings.buttonLabel
+        : storedSettings.buttonLabel;
+    const storedDescription =
+      hasLegacyFiveItemCatalog &&
+      storedSettings.description === "প্রতিটি মুহূর্তের জন্য পাঁচটি ইউনিক সিগনেচার—একটি প্রিমিয়াম বক্সে।"
+        ? defaultSiteSettings.description
+        : storedSettings.description;
+
     return {
       ...emptyStore(),
       ...parsed,
       settings: {
         ...defaultSiteSettings,
-        ...(parsed.settings as Partial<SiteSettings>),
-        productItems: Array.isArray((parsed.settings as Partial<SiteSettings>).productItems)
-          && (parsed.settings as Partial<SiteSettings>).productItems?.length === 5
-          ? (parsed.settings as Partial<SiteSettings>).productItems
-          : defaultSiteSettings.productItems,
+        ...storedSettings,
+        productName: storedProductName,
+        headline: storedHeadline,
+        description: storedDescription,
+        buttonLabel: storedButtonLabel,
+        productItems,
       },
     } as Store;
   } catch (error) {

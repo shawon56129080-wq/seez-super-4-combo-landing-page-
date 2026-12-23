@@ -10,8 +10,35 @@ import "@fontsource/hind-siliguri/latin-700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SEEZ Super 5 Combo | ৫টি প্রিমিয়াম পারফিউম",
-  description: "Vampire Blood, Moon Monster, Love You এবং Midnight Oudসহ SEEZ Super 5 Combo। মাত্র 799 টাকায় ফ্রি ডেলিভারি।",
+  metadataBase: new URL("https://seezperfume.shop"),
+  title: "SEEZ — ৪টি প্রিমিয়াম পারফিউম কম্বো বক্স | Seez Scent Surprise Box",
+  description:
+    "একটি বক্সে চারটি ভিন্ন প্রিমিয়াম পারফিউম — প্রতিটি ১০ml, সাথে ফ্রি সারপ্রাইজ গিফট ও ক্যাশ অন ডেলিভারি।",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://seezperfume.shop/",
+    title: "SEEZ — ৪টি প্রিমিয়াম পারফিউম কম্বো বক্স",
+    description:
+      "একটি বক্সে চারটি ভিন্ন প্রিমিয়াম পারফিউম — প্রতিটি ১০ml, সাথে ফ্রি সারপ্রাইজ গিফট।",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "SEEZ চারটি প্রিমিয়াম পারফিউম কম্বো বক্স",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SEEZ — ৪টি প্রিমিয়াম পারফিউম কম্বো বক্স",
+    description:
+      "একটি বক্সে চারটি ভিন্ন প্রিমিয়াম পারফিউম — প্রতিটি ১০ml, সাথে ফ্রি সারপ্রাইজ গিফট।",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

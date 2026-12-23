@@ -3,7 +3,11 @@
 import Image from "next/image";
 import Script from "next/script";
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { defaultSiteSettings, type SiteSettings } from "@/lib/site-settings";
+import {
+  defaultSiteSettings,
+  PRODUCT_ITEM_COUNT,
+  type SiteSettings,
+} from "@/lib/site-settings";
 
 type MetaPixelEventName = "Purchase" | "Lead";
 type MetaPixelEventData = {
@@ -33,7 +37,7 @@ export default function Home() {
   const [selectedQuantity, setSelectedQuantity] = useState(1);
   const metaPixelId = siteSettings.metaPixelId || environmentMetaPixelId;
   const metaPixelEnabled = /^\d{1,20}$/.test(metaPixelId);
-  const perfumes = siteSettings.productItems?.length === 5
+  const perfumes = siteSettings.productItems?.length === PRODUCT_ITEM_COUNT
     ? siteSettings.productItems
     : defaultSiteSettings.productItems;
   const pendingMetaPixelEvents = useRef<
@@ -162,82 +166,35 @@ export default function Home() {
         <a className="nav-cta" href="#order">অর্ডার করুন</a>
       </nav>
 
-      <section className="hero">
-        <div className="hero-glow glow-one" />
-        <div className="hero-glow glow-two" />
-        <div className="hero-content">
-          <p className="eyebrow"><span /> LIMITED COMBO OFFER</p>
-          <h1>{siteSettings.headline}</h1>
-          <p className="hero-copy">
-            {siteSettings.description}
-          </p>
-          <div className="hero-actions">
-            <a className="primary-button" href="#order">{siteSettings.buttonLabel} <span>→</span></a>
-            <div className="price">
-              <small>সুপার অফার</small>
-              <strong><b>৳</b>{siteSettings.price}</strong>
-            </div>
-          </div>
-          <div className="trust-row">
-            <span>✓ Cash on Delivery</span>
-            <span>✓ Free Delivery</span>
-            <span>✓ Surprise Gift</span>
-          </div>
-        </div>
-
-        <div className="hero-visual" aria-label="SEEZ Super 5 perfume combo">
-          <div className="offer-ring">SUPER<br /><b>5</b></div>
-          {siteSettings.productImageUrl ? (
-            <div
-              className="hero-product-image"
-              role="img"
-              aria-label={siteSettings.productName}
-              style={{ backgroundImage: `url(${JSON.stringify(siteSettings.productImageUrl)})` }}
-            />
-          ) : (
-            <div className="bottle-stage">
-              {perfumes.map((perfume, index) => (
-                <div className={`bottle bottle-${index + 1} ${perfume.tone}`} key={`${perfume.name}-${index}`}>
-                  <div className="cap" />
-                  <div className="bottle-neck" />
-                  <div className="glass">
-                    <div className="liquid" />
-                    <span className="bottle-mark">S<span>EE</span>Z</span>
-                    <small>{perfume.label}</small>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-          <div className="gift-tag">
-            <span>FREE</span>
-            Surprise Gift
-          </div>
-        </div>
-        <div className="hero-scent-rail" aria-label="Five perfume scent profiles">
-          {perfumes.map((perfume, index) => (
-            <div className={`hero-scent-item scent-${perfume.tone}`} key={perfume.name}>
-              <span className="hero-scent-number">0{index + 1}</span>
-              <div>
-                <strong>{perfume.name}</strong>
-                <small>{perfume.profile.join(" · ")}</small>
-              </div>
-            </div>
-          ))}
-        </div>
+      <section className="hero-banner" aria-labelledby="hero-title">
+        <h1 id="hero-title" className="sr-only">
+          SEEZ — ৪টি প্রিমিয়াম পারফিউম কম্বো বক্স
+        </h1>
+        <Image
+          className="hero-banner-image"
+          src="/og-image.jpg"
+          alt="SEEZ: 4 premium perfumes, 10 ml each, free surprise gift, cash on delivery and free delivery"
+          width={1200}
+          height={630}
+          priority
+          sizes="(max-width: 1200px) 100vw, 1200px"
+        />
+        <a className="primary-button hero-banner-cta" href="#order">
+          {siteSettings.buttonLabel} <span>→</span>
+        </a>
       </section>
 
       <section className="benefits" aria-label="Offer benefits">
-        <div><strong>৫টি</strong><span>ভিন্ন পারফিউম</span></div>
+        <div><strong>৪টি</strong><span>ভিন্ন পারফিউম</span></div>
         <div><strong>১০ml</strong><span>প্রতি পারফিউম</span></div>
-        <div><strong>৫০ml</strong><span>মোট ভলিউম</span></div>
+        <div><strong>৪০ml</strong><span>মোট ভলিউম</span></div>
         <div><strong>{siteSettings.price}৳</strong><span>একটি বক্সে</span></div>
       </section>
 
       <section className="collection" id="collection">
         <div className="section-heading">
           <p>THE COLLECTION</p>
-          <h2>পাঁচটি ভিন্ন <span>মুড</span></h2>
+          <h2>চারটি ভিন্ন <span>মুড</span></h2>
         </div>
         <div className="perfume-grid">
           {perfumes.map((perfume, index) => (
