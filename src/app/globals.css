@@ -82,6 +82,24 @@ select {
   color: #111;
 }
 
+.hero-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 108px max(16px, calc((100vw - 1200px) / 2)) 68px;
+  background: #171511;
+}
+
+.hero-banner-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-banner-cta {
+  margin-top: 20px;
+}
+
 .hero {
   position: relative;
   min-height: 720px;
@@ -281,7 +299,6 @@ select {
 .bottle-2 { left: 126px; height: 320px; z-index: 4; }
 .bottle-3 { right: 126px; height: 320px; z-index: 3; }
 .bottle-4 { right: 28px; height: 270px; transform: rotate(8deg); z-index: 2; }
-.bottle-5 { left: 50%; height: 340px; transform: translateX(-50%) scale(.82); z-index: 5; bottom: 10px; }
 
 .cap {
   width: 54px;
@@ -408,7 +425,7 @@ select {
 .hero-scent-rail {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   margin-top: -28px;
   position: relative;
@@ -523,7 +540,7 @@ select {
 
 .perfume-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -966,6 +983,8 @@ footer p {
 }
 
 @media (max-width: 560px) {
+  .hero-banner { padding-top: 100px; padding-bottom: 64px; }
+  .hero-banner-cta { width: min(280px, 100%); }
   .nav { height: 72px; }
   .nav-cta { padding: 10px 12px; font-size: 11px; }
   .brand img { width: 116px; }

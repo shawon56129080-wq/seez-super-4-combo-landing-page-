@@ -1,4 +1,4 @@
-# SEEZ Super 5 Combo
+# SEEZ Super 4 Combo
 
 Next.js storefront with a password-protected `/admin` panel. Orders, storefront settings, and encrypted Steadfast credentials are stored in a server-side JSON file; no Google Sheets or Apps Script webhook is used.
 

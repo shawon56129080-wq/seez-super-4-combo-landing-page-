@@ -2,7 +2,11 @@ import { NextResponse } from "next/server";
 import { isAdminRequest } from "@/lib/admin-auth";
 import { saveAdminSettings } from "@/lib/local-store";
 import { encryptSecret } from "@/lib/secret-crypto";
-import { defaultSiteSettings, type SiteSettings } from "@/lib/site-settings";
+import {
+  defaultSiteSettings,
+  PRODUCT_ITEM_COUNT,
+  type SiteSettings,
+} from "@/lib/site-settings";
 
 function validImageUrl(value: unknown): value is string {
   if (value === "") return true;
@@ -15,7 +19,7 @@ function validImageUrl(value: unknown): value is string {
 }
 
 function validProductItems(value: unknown): value is NonNullable<SiteSettings["productItems"]> {
-  if (!Array.isArray(value) || value.length !== 5) return false;
+  if (!Array.isArray(value) || value.length !== PRODUCT_ITEM_COUNT) return false;
   return value.every((item) => {
     if (!item || typeof item !== "object") return false;
     const product = item as Record<string, unknown>;

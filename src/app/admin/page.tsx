@@ -196,24 +196,14 @@ export default function AdminPage() {
           <label>Product name
             <input value={settings.productName} maxLength={100} onChange={(event) => setSettings({ ...settings, productName: event.target.value })} required />
           </label>
-          <label>Hero headline
-            <input value={settings.headline} maxLength={200} onChange={(event) => setSettings({ ...settings, headline: event.target.value })} required />
-          </label>
-          <label className="admin-wide-field">Hero description
-            <textarea value={settings.description} maxLength={500} onChange={(event) => setSettings({ ...settings, description: event.target.value })} required />
-          </label>
           <label>Price (৳)
             <input type="number" min={1} max={1000000} value={settings.price} onChange={(event) => setSettings({ ...settings, price: Number(event.target.value) })} required />
           </label>
           <label>Order button text
             <input value={settings.buttonLabel} maxLength={60} onChange={(event) => setSettings({ ...settings, buttonLabel: event.target.value })} required />
           </label>
-          <label className="admin-wide-field">Product image URL (HTTPS)
-            <input type="url" placeholder="https://example.com/product.jpg" value={settings.productImageUrl} onChange={(event) => setSettings({ ...settings, productImageUrl: event.target.value })} />
-            <small>খালি রাখলে বর্তমান illustrated product display দেখাবে।</small>
-          </label>
           <div className="admin-wide-field admin-product-images">
-            <p>৫টি প্রোডাক্ট আইটেমের তথ্য</p>
+            <p>৪টি প্রোডাক্ট আইটেমের তথ্য</p>
             {settings.productItems.map((item, index) => (
               <label key={index}>
                 {index + 1}. প্রোডাক্টের নাম

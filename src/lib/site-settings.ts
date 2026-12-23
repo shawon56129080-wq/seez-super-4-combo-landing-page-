@@ -19,12 +19,14 @@ export type SiteSettings = {
   metaPixelId: string;
 };
 
+export const PRODUCT_ITEM_COUNT = 4;
+
 export const defaultSiteSettings: SiteSettings = {
-  productName: "SEEZ Super 5 Combo",
-  headline: "৫টি ভিন্ন প্রিমিয়াম পারফিউম",
-  description: "প্রতিটি মুহূর্তের জন্য পাঁচটি ইউনিক সিগনেচার—একটি প্রিমিয়াম বক্সে।",
+  productName: "SEEZ Super 4 Combo",
+  headline: "৪টি ভিন্ন প্রিমিয়াম পারফিউম",
+  description: "প্রতিটি মুহূর্তের জন্য চারটি ইউনিক সিগনেচার—একটি প্রিমিয়াম বক্সে।",
   price: 799,
-  buttonLabel: "আজই অর্ডার করুন",
+  buttonLabel: "Order Now",
   productImageUrl: "",
   whatsappNumber: "8801892753543",
   metaPixelId: "",
@@ -33,6 +35,5 @@ export const defaultSiteSettings: SiteSettings = {
     { name: "Moon Monster", label: "MOON MONSTER", mood: "Fresh & mysterious", profile: ["Fresh", "Cool", "Mysterious"], tone: "moon", imageUrl: "" },
     { name: "Love You — Men's", label: "LOVE YOU MEN", mood: "Men's signature", profile: ["Clean", "Signature", "Confident"], tone: "blue", imageUrl: "" },
     { name: "Love You — Women's", label: "LOVE YOU WOMEN", mood: "Women's elegance", profile: ["Soft", "Feminine", "Elegant"], tone: "pink", imageUrl: "" },
-    { name: "Midnight Oud", label: "MIDNIGHT OUD", mood: "Rich & long-lasting", profile: ["Oud", "Woody", "Long-lasting"], tone: "gold", imageUrl: "" },
   ],
 };
